@@ -22,3 +22,4 @@ registerForm.addEventListener("submit", async event => {
   save("settings", { name: f.name.value.trim(), goal: Number(f.goal.value), reminders: true, forgiveness: true });
   window.location.href = "home.html";
 });
+
