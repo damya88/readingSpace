@@ -1,0 +1,7 @@
+/* =========================================================
+   JOURNEY.CSS — styles specific to journey.html
+   (stat cards and bars come from base.css)
+   ========================================================= */
+
+/* Taller version of the weekly bar chart */
+.bars--large { height: 200px; margin-bottom: 1rem; }

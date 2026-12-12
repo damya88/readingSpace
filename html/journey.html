@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Between the Pages: a cozy reading-habit web app to read a little every day, collect words and quotes, and follow your reading journey.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 28C4 12 14 4 28 4c0 14-8 24-24 24z' fill='%23B76545'/%3E%3C/svg%3E">
+  <title>My Reading Journey · Between the Pages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/journey.css">
+</head>
+<body data-access="private">
+
+  <!-- ============ TOP NAVBAR (logged-in users) ============ -->
+  <header class="topbar">
+    <a class="brand" href="home.html">
+      <span class="brand__leaf" aria-hidden="true"></span>
+      <span class="brand__name">Between the Pages</span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="home.html">Home</a>
+      <a href="library.html">My Library</a>
+      <a href="reading.html">Reading Space</a>
+      <a href="journal.html">My Book Journal</a>
+      <a href="dictionary.html">My Dictionary</a>
+      <a href="journey.html" aria-current="page">My Reading Journey</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <!-- Notifications: filled by navbar.js -->
+      <details class="menu">
+        <summary aria-label="Notifications">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="badge" id="notification-badge" hidden>0</span>
+        </summary>
+        <div class="menu__panel">
+          <h3>Notifications</h3>
+          <ul class="menu__list" id="notification-list"></ul>
+        </div>
+      </details>
+
+      <!-- Profile -->
+      <details class="menu">
+        <summary aria-label="Profile">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </summary>
+        <div class="menu__panel">
+          <h3 class="js-profile-name">Reader</h3>
+          <p class="muted js-profile-email"></p>
+          <ul class="menu__list">
+            <li><a href="journey.html">My Reading Journey</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><button class="link-button" type="button" data-logout>Log out</button></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <section class="page">
+      <header class="page__header">
+        <h1>My Reading Journey</h1>
+        <p class="lead">Not a race. Just a trail of small, quiet days you can look back on.</p>
+      </header>
+
+      <!-- Numbers filled by journey.js -->
+      <div class="stats">
+        <article class="card stat"><h3>Daily goal</h3><p class="stat__value" id="j-goal">10 min</p><p class="muted">You choose it in Settings</p></article>
+        <article class="card stat"><h3>Current streak</h3><p class="stat__value" id="j-streak">0 days</p></article>
+        <article class="card stat"><h3>Longest streak</h3><p class="stat__value" id="j-longest">0 days</p></article>
+        <article class="card stat"><h3>Books completed</h3><p class="stat__value" id="j-books">0</p></article>
+        <article class="card stat"><h3>Total reading time</h3><p class="stat__value" id="j-time">0 min</p></article>
+        <article class="card stat"><h3>Total pages read</h3><p class="stat__value" id="j-pages">0</p></article>
+      </div>
+
+      <h2 class="section-title">This week</h2>
+      <div class="card">
+        <div class="bars bars--large" id="j-bars" aria-label="Minutes read each day this week"></div>
+        <p class="muted">Each bar shows your day compared with your daily goal. Rest days are part of the story: your streak will be waiting for you.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="home.html"><span class="brand__leaf" aria-hidden="true"></span><span class="brand__name">Between the Pages</span></a>
+        <p>Read a little every day. Remember what you read.</p>
+      </div>
+      <nav aria-label="Read">
+        <h3>Read</h3>
+        <ul>
+          <li><a href="library.html">My Library</a></li>
+          <li><a href="reading.html">Reading Space</a></li>
+          <li><a href="journal.html">My Book Journal</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="You">
+        <h3>You</h3>
+        <ul>
+          <li><a href="dictionary.html">My Dictionary</a></li>
+          <li><a href="journey.html">My Reading Journey</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__legal">
+      <span>© <span class="js-year">2026</span> Between the Pages</span>
+      <span>Your books and notes are saved in this browser.</span>
+    </div>
+  </footer>
+
+  <!-- Scripts: shared files first, then the one for this page -->
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/stats.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/books.js"></script>
+  <script src="../js/journey.js"></script>
+</body>
+</html>

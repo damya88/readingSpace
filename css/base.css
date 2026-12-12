@@ -1,0 +1,209 @@
+/* =========================================================
+   BASE.CSS — shared by ALL pages
+   1. Variables  2. Base  3. Layout  4. Top navbar
+   5. Shared components  6. Responsive
+   ========================================================= */
+
+/* ---------- 1. VARIABLES: change a colour here, it changes everywhere ---------- */
+:root {
+  --ivory: #F7F3EA;
+  --brown: #3D3028;
+  --terracotta: #B76545;
+  --burgundy: #75464B;
+  --olive: #777B52;
+  --beige: #E8DFD0;
+  --brown-soft: #6e5f53;      /* lighter brown for secondary text */
+  --radius: 14px;
+  --shadow: 0 6px 18px rgba(61, 48, 40, 0.10);
+  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Karla", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+/* ---------- 2. BASE ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-padding-top: 90px; }   /* so links like #quotes are not hidden by the navbar */
+
+body {
+  display: flex; flex-direction: column; min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--brown);
+  line-height: 1.6;
+  background-color: var(--ivory);
+  /* paper grain made only with CSS: tiny dots */
+  background-image: radial-gradient(rgba(61, 48, 40, 0.05) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+h1, h2, h3 { font-family: var(--font-title); line-height: 1.15; margin: 0 0 0.4rem; }
+h1 { font-size: 2.6rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.2rem; }
+p  { margin: 0 0 0.8rem; }
+
+[hidden] { display: none !important; }   /* makes the hidden attribute always win */
+
+.muted { color: var(--brown-soft); font-size: 0.9rem; }
+.lead  { font-size: 1.1rem; color: var(--brown-soft); max-width: 55ch; }
+
+:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 2px; }
+
+/* ---------- 3. LAYOUT ---------- */
+.content { flex: 1; width: 100%; padding: 2.5rem clamp(1.2rem, 4vw, 3.5rem) 4rem; max-width: 1150px; margin: 0 auto; }
+
+.page__header { margin-bottom: 2rem; }
+.page__header--row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.section-title { margin: 2.2rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--beige); }
+
+/* ---------- 4. TOP NAVBAR ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 0.7rem clamp(1rem, 4vw, 3rem);
+  background: var(--brown); color: var(--ivory);
+  box-shadow: 0 2px 12px rgba(61, 48, 40, 0.25);
+}
+.brand { display: flex; align-items: center; gap: 0.7rem; color: var(--ivory); text-decoration: none; }
+.brand__name { font-family: var(--font-title); font-size: 1.5rem; font-weight: 700; white-space: nowrap; }
+.brand__leaf { width: 24px; height: 24px; background: var(--terracotta); border-radius: 0 100% 0 100%; transform: rotate(-15deg); }
+
+.nav { display: flex; gap: 0.2rem; margin: 0 auto; }
+.nav a {
+  padding: 0.5rem 0.9rem; border-radius: 999px; white-space: nowrap;
+  color: var(--beige); text-decoration: none; font-size: 0.95rem;
+  transition: background 0.2s;
+}
+.nav a:hover { background: rgba(247, 243, 234, 0.08); }
+
+/* Active item: the link marked aria-current="page" in each HTML file */
+.nav a[aria-current="page"] {
+  background: rgba(247, 243, 234, 0.14); color: #fff; font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--terracotta);
+}
+
+/* Notification + profile icons */
+.topbar__actions { display: flex; gap: 0.5rem; margin-left: auto; }
+.menu { position: relative; }
+.menu summary {
+  position: relative; width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; list-style: none;
+  color: var(--ivory); background: rgba(247, 243, 234, 0.1);
+  transition: background 0.2s;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary:hover, .menu[open] summary { background: rgba(247, 243, 234, 0.22); }
+.badge {
+  position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px;
+  display: grid; place-items: center; border-radius: 99px;
+  background: var(--terracotta); color: #fff; font-size: 0.7rem; font-weight: 600;
+}
+
+/* The little panel that opens under each icon */
+.menu__panel {
+  position: absolute; right: 0; top: calc(100% + 10px); width: min(290px, 85vw);
+  padding: 1rem 1.1rem; color: var(--brown);
+  background: #fffdf8; border: 1px solid var(--beige);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.menu__list { list-style: none; margin: 0; padding: 0; }
+.menu__list li + li { border-top: 1px solid var(--beige); }
+.menu__list a { display: block; padding: 0.6rem 0; color: var(--brown); text-decoration: none; }
+.menu__list a:hover { color: var(--terracotta); }
+.menu__list .muted { display: block; }
+
+/* ---------- 5. SHARED COMPONENTS ---------- */
+.card {
+  background: #fffdf8; border: 1px solid var(--beige);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem;
+}
+
+/* Buttons */
+.button {
+  display: inline-block; padding: 0.7rem 1.4rem;
+  font: 600 1rem var(--font-body); text-decoration: none; cursor: pointer;
+  color: var(--ivory); background: var(--terracotta);
+  border: 2px solid var(--terracotta); border-radius: 999px;
+  transition: background 0.2s;
+}
+.button:hover { background: var(--burgundy); border-color: var(--burgundy); }
+.button--ghost { background: transparent; color: var(--brown); border-color: var(--brown); }
+.button--ghost:hover { background: var(--brown); color: var(--ivory); border-color: var(--brown); }
+.button--small { padding: 0.4rem 1rem; font-size: 0.9rem; }
+.actions { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+.actions--stack { flex-direction: column; margin-top: 1.2rem; }
+.actions--stack .button { text-align: center; }
+
+/* Progress bar */
+.progress { height: 8px; background: var(--beige); border-radius: 99px; overflow: hidden; margin: 0.5rem 0; }
+.progress span { display: block; height: 100%; background: var(--olive); border-radius: 99px; }
+
+/* Forms */
+input, textarea, select {
+  width: 100%; padding: 0.6rem 0.8rem; font: inherit; color: var(--brown);
+  background: var(--ivory); border: 1px solid var(--beige); border-radius: 10px;
+}
+.select { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 600; min-width: 220px; }
+.check { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; }
+.check input { width: auto; }
+
+/* Quotes (used on Home, Journal and Dictionary) */
+blockquote { margin: 0 0 1rem; padding-left: 1rem; border-left: 3px solid var(--terracotta); font: italic 1.3rem var(--font-title); }
+blockquote cite { display: block; margin-top: 0.3rem; font: 0.85rem var(--font-body); color: var(--brown-soft); }
+
+/* Statistic cards (used on Home and Journey) */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+.stat h3 { color: var(--brown-soft); font-size: 1.05rem; }
+.stat__value { font: 700 2.2rem var(--font-title); color: var(--burgundy); margin: 0; }
+
+/* Bar chart for weekly activity (used on Home and Journey) */
+.bars { display: flex; align-items: flex-end; gap: 0.5rem; height: 110px; }
+.bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.3rem; font-size: 0.8rem; color: var(--brown-soft); }
+.bar span { width: 100%; height: var(--h); min-height: 6px; background: var(--olive); border-radius: 6px 6px 2px 2px; }
+
+/* ---------- 6. RESPONSIVE ---------- */
+
+/* Tablet and mobile: the links move to a second row that scrolls sideways */
+@media (max-width: 1000px) {
+  .topbar { flex-wrap: wrap; row-gap: 0.4rem; }
+  .nav { order: 3; width: 100%; margin: 0; overflow-x: auto; }
+  h1 { font-size: 2.2rem; }
+}
+
+@media (max-width: 640px) {
+  .brand__name { font-size: 1.3rem; }
+  .content { padding-top: 1.5rem; }
+}
+
+/* Respect people who prefer no animation */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- Small shared pieces added for the interactive version ---------- */
+.link-button { margin-top: 0.8rem; padding: 0; font: inherit; font-size: 0.9rem; color: var(--burgundy); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.link-button:hover { color: var(--terracotta); }
+.form-message { color: var(--olive); font-weight: 600; min-height: 1.5rem; }
+
+/* Pages with a data-access rule stay hidden until auth.js has checked the visitor */
+body[data-access]:not(.is-ready) { visibility: hidden; }
+
+.form-message--error { color: var(--burgundy); }
+.menu__list .link-button { display: block; margin: 0; padding: 0.6rem 0; }
+
+/* ---------- Footer (all pages) ---------- */
+.site-footer { padding: 2.5rem clamp(1rem, 4vw, 3rem) 1.5rem; color: var(--beige); background: var(--brown); }
+.footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2rem; max-width: 1150px; margin: 0 auto; }
+.site-footer p { max-width: 32ch; margin-top: 0.8rem; }
+.site-footer h3 { color: var(--ivory); font-size: 1.1rem; }
+.site-footer ul { margin: 0; padding: 0; list-style: none; }
+.site-footer li { margin-bottom: 0.3rem; }
+.site-footer a { color: var(--beige); text-decoration: none; }
+.site-footer a:hover { color: #fff; text-decoration: underline; }
+.footer__legal {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1rem;
+  max-width: 1150px; margin: 2rem auto 0; padding-top: 1rem;
+  font-size: 0.85rem; border-top: 1px solid rgba(247, 243, 234, 0.2);
+}
+@media (max-width: 700px) {
+  .footer__grid { grid-template-columns: 1fr; }
+}

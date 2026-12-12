@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Between the Pages: a cozy reading-habit web app to read a little every day, collect words and quotes, and follow your reading journey.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 28C4 12 14 4 28 4c0 14-8 24-24 24z' fill='%23B76545'/%3E%3C/svg%3E">
+  <title>Between the Pages · Read a little every day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body data-access="guest">
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand__leaf" aria-hidden="true"></span>
+      <span class="brand__name">Between the Pages</span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#features">What you get</a>
+      <a href="#how">How it works</a>
+      <a href="#philosophy">Our approach</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <a class="button button--light" href="html/login.html">Log in</a>
+      <a class="button" href="html/register.html">Sign up</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="landing-hero">
+      <div>
+        <p class="eyebrow">A cozy place for readers</p>
+        <h1>Read a little every day. Remember what you read.</h1>
+        <p class="lead">Between the Pages helps you build a reading habit without guilt: a gentle daily goal, a notebook for every book, and a dictionary of the words and quotes you want to keep.</p>
+        <div class="actions">
+          <a class="button" href="html/register.html">Create your free account</a>
+          <a class="button button--ghost" href="html/login.html">I already have an account</a>
+        </div>
+      </div>
+
+      <div class="card preview" aria-hidden="true">
+        <p class="preview__label">A glimpse of your dashboard</p>
+        <div class="preview__row">
+          <div class="ring" style="--value: 60%"><div class="ring__inner"><strong>6</strong><span>of 10 min</span></div></div>
+          <div>
+            <h3>Today’s reading</h3>
+            <p class="muted">Four minutes to go</p>
+            <div class="leaves"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+          </div>
+        </div>
+        <h3>What does <em>sombre</em> mean?</h3>
+        <div class="quiz__option">dark and gloomy</div>
+        <div class="quiz__option">full of cheerful energy</div>
+      </div>
+    </section>
+
+    <section class="band" id="features">
+      <div class="section">
+        <div class="section__head">
+          <h2>Everything a reader needs, in one quiet place</h2>
+          <p class="lead">Six small tools that work together.</p>
+        </div>
+        <div class="features">
+        <article class="card feature">
+          <div class="feature__icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <h3>A gentle daily goal</h3>
+          <p>Choose 5 to 30 minutes. A ring shows your progress, and a missed day never makes you feel guilty.</p>
+        </article>
+        <article class="card feature">
+          <div class="feature__icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+          <h3>Your library and reading space</h3>
+          <p>Organise books by shelf, search real titles with their covers, and read page by page from a PDF or text file.</p>
+        </article>
+        <article class="card feature">
+          <div class="feature__icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <h3>A journal for every book</h3>
+          <p>Write a summary, your interpretation and your reflections. Everything is saved as you type.</p>
+        </article>
+        <article class="card feature">
+          <div class="feature__icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3z"/></svg></div>
+          <h3>A dictionary of your own</h3>
+          <p>Save new words with their definitions and keep the quotes that stayed with you. Look up a definition in one click.</p>
+        </article>
+        <article class="card feature">
+          <div class="feature__icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></div>
+          <h3>A daily word quiz</h3>
+          <p>Each day, a multiple-choice question on a word you saved, so new vocabulary actually sticks.</p>
+        </article>
+        <article class="card feature">
+          <div class="feature__icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div>
+          <h3>Your reading journey</h3>
+          <p>Streaks, reading time, pages and books completed, all calculated from the time you really spend reading.</p>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="section__head">
+        <h2>How it works</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Create your account</h3><p>It takes a minute. Tell us your name and how many minutes a day feel right.</p></div>
+        <div class="step"><h3>Add a book</h3><p>Search a title, upload a PDF or paste a text, and open it in the Reading Space.</p></div>
+        <div class="step"><h3>Read a few pages</h3><p>Turn the pages, save words and quotes on the way, and watch your streak grow.</p></div>
+      </div>
+    </section>
+
+    <section class="band" id="philosophy">
+      <div class="section">
+        <div class="section__head">
+          <h2>Consistency, not competition</h2>
+          <p class="lead">There are no rankings and no pressure. One missed day is forgiven, rest days are part of the story, and your progress is only compared with your own goal.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="section">
+        <h2>Your little reading world is waiting</h2>
+        <p>Create an account and start with the first page today.</p>
+        <a class="button" href="html/register.html">Sign up</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html"><span class="brand__leaf" aria-hidden="true"></span><span class="brand__name">Between the Pages</span></a>
+        <p>Read a little every day. Remember what you read.</p>
+      </div>
+      <nav aria-label="Discover">
+        <h3>Discover</h3>
+        <ul>
+          <li><a href="#features">What you get</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#philosophy">Our approach</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Account">
+        <h3>Account</h3>
+        <ul>
+          <li><a href="html/login.html">Log in</a></li>
+          <li><a href="html/register.html">Sign up</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__legal">
+      <span>© <span class="js-year">2026</span> Between the Pages</span>
+      <span>Your books and notes are saved in this browser.</span>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/footer.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* =========================================================
+   AUTH.CSS — log in and sign up pages
+   ========================================================= */
+
+.auth { flex: 1; display: grid; place-items: center; padding: 3rem 1rem; }
+.auth__card { width: min(440px, 100%); padding: 2rem; }
+.auth__card h1 { font-size: 2.1rem; }
+.auth__card .lead { margin-bottom: 1.5rem; }
+.auth label { display: block; margin-bottom: 1rem; font-weight: 600; }
+.auth input, .auth select { margin-top: 0.25rem; font-weight: 400; }
+.auth .button { width: 100%; }
+.auth__switch { margin: 1.2rem 0 0; text-align: center; }
+.auth__note { margin: 1rem 0 0; padding-top: 1rem; font-size: 0.85rem; border-top: 1px solid var(--beige); }

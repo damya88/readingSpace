@@ -1,0 +1,27 @@
+/* =========================================================
+   DICTIONARY.CSS — styles specific to dictionary.html
+   Words and quotes are built by script.js
+   ========================================================= */
+
+/* Form on the left, saved entries on the right */
+.dictionary { display: grid; grid-template-columns: 320px 1fr; gap: 1.4rem; align-items: start; }
+
+.entry-form label { display: block; margin-bottom: 0.8rem; font-weight: 600; }
+.entry-form input, .entry-form textarea { margin-top: 0.25rem; font-weight: 400; }
+.entry-form textarea { font-family: var(--font-hand); font-size: 1.3rem; }
+
+.entries { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+
+/* One word card */
+.entry__type { font: italic 0.95rem var(--font-body); color: var(--brown-soft); }
+.entry .hand { font-size: 1.3rem; }
+
+/* One quote card */
+.quote-entry { margin: 0; border-left: 4px solid var(--terracotta); }
+
+@media (max-width: 800px) {
+  .dictionary { grid-template-columns: 1fr; }
+}
+
+/* Delete buttons stay discreet */
+.entry .link-button, .quote-entry .link-button { display: block; margin-top: 0.4rem; }

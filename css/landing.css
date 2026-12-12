@@ -1,0 +1,56 @@
+/* =========================================================
+   LANDING.CSS — the public page for visitors who are not logged in
+   (also uses base.css and the ring / leaves / quiz styles from home.css)
+   ========================================================= */
+
+.button--light { color: var(--ivory); background: transparent; border-color: var(--ivory); }
+.button--light:hover { color: var(--brown); background: var(--ivory); border-color: var(--ivory); }
+.topbar .button { padding: 0.45rem 1.1rem; font-size: 0.95rem; }
+.topbar__actions { align-items: center; }
+
+/* Hero */
+.landing-hero {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center;
+  max-width: 1150px; margin: 0 auto; padding: 4rem clamp(1rem, 4vw, 3rem) 3rem;
+}
+.landing-hero h1 { font-size: clamp(2.6rem, 5vw, 4rem); margin-bottom: 1rem; }
+.landing-hero .lead { max-width: 48ch; margin-bottom: 1.6rem; }
+.eyebrow { margin-bottom: 0.8rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); }
+
+/* Illustration of the dashboard (decorative) */
+.preview { padding: 1.6rem; transform: rotate(1.5deg); }
+.preview__label { margin-bottom: 1rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brown-soft); }
+.preview__row { display: flex; align-items: center; gap: 1.4rem; margin-bottom: 1.2rem; }
+.preview .ring { width: 110px; height: 110px; }
+.preview .ring__inner { width: 84px; height: 84px; }
+.preview .ring__inner strong { font-size: 1.9rem; }
+.preview .quiz__option { margin-bottom: 0.5rem; }
+
+/* Sections */
+.section { max-width: 1150px; margin: 0 auto; padding: 3.5rem clamp(1rem, 4vw, 3rem); }
+.section__head { max-width: 60ch; margin: 0 auto 2.2rem; text-align: center; }
+.section__head h2 { font-size: 2.2rem; }
+.band { background: var(--beige); }
+
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+.feature__icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 0.9rem; color: var(--burgundy); background: var(--beige); border-radius: 12px; }
+.feature p { margin: 0; color: var(--brown-soft); }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; counter-reset: step; }
+.step { counter-increment: step; }
+.step::before {
+  content: counter(step); display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 0.8rem;
+  font: 700 1.3rem var(--font-title); color: #fff; background: var(--terracotta); border-radius: 50%;
+}
+.step p { color: var(--brown-soft); }
+
+.cta { text-align: center; color: var(--ivory); background: var(--burgundy); }
+.cta h2 { font-size: 2.2rem; }
+.cta p { max-width: 50ch; margin: 0 auto 1.4rem; color: var(--beige); }
+.cta .button { color: var(--burgundy); background: var(--ivory); border-color: var(--ivory); }
+.cta .button:hover { color: var(--ivory); background: var(--terracotta); border-color: var(--terracotta); }
+
+@media (max-width: 900px) {
+  .landing-hero { grid-template-columns: 1fr; padding-top: 2.5rem; }
+  .preview { transform: none; }
+}

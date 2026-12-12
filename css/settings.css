@@ -1,0 +1,14 @@
+/* =========================================================
+   SETTINGS.CSS — styles specific to settings.html
+   ========================================================= */
+
+.settings { max-width: 480px; }
+.settings .select { margin-bottom: 1.2rem; }
+
+.settings hr { margin: 1.5rem 0 1rem; border: 0; border-top: 1px solid var(--beige); }
+.settings .select input { margin-top: 0.25rem; font-weight: 400; }
+
+.settings .link-button { display: block; }
+
+/* Account card */
+.account { margin-top: 1.5rem; }

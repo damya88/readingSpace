@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Between the Pages: a cozy reading-habit web app to read a little every day, collect words and quotes, and follow your reading journey.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 28C4 12 14 4 28 4c0 14-8 24-24 24z' fill='%23B76545'/%3E%3C/svg%3E">
+  <title>My Library · Between the Pages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/books.css">
+  <link rel="stylesheet" href="../css/library.css">
+</head>
+<body data-access="private">
+
+  <!-- ============ TOP NAVBAR (logged-in users) ============ -->
+  <header class="topbar">
+    <a class="brand" href="home.html">
+      <span class="brand__leaf" aria-hidden="true"></span>
+      <span class="brand__name">Between the Pages</span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="home.html">Home</a>
+      <a href="library.html" aria-current="page">My Library</a>
+      <a href="reading.html">Reading Space</a>
+      <a href="journal.html">My Book Journal</a>
+      <a href="dictionary.html">My Dictionary</a>
+      <a href="journey.html">My Reading Journey</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <!-- Notifications: filled by navbar.js -->
+      <details class="menu">
+        <summary aria-label="Notifications">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="badge" id="notification-badge" hidden>0</span>
+        </summary>
+        <div class="menu__panel">
+          <h3>Notifications</h3>
+          <ul class="menu__list" id="notification-list"></ul>
+        </div>
+      </details>
+
+      <!-- Profile -->
+      <details class="menu">
+        <summary aria-label="Profile">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </summary>
+        <div class="menu__panel">
+          <h3 class="js-profile-name">Reader</h3>
+          <p class="muted js-profile-email"></p>
+          <ul class="menu__list">
+            <li><a href="journey.html">My Reading Journey</a></li>
+            <li><a href="settings.html">Settings</a></li>
+            <li><button class="link-button" type="button" data-logout>Log out</button></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <section class="page">
+      <header class="page__header page__header--row">
+        <div>
+          <h1>My Library</h1>
+          <p class="lead">Every book you’ve loved, are loving, or are saving for a rainy day. Click a book to read it.</p>
+        </div>
+        <div class="actions">
+          <button class="button" type="button" id="add-book">Add a book</button>
+          <button class="button button--ghost" type="button" id="upload-pdf">Upload a PDF</button>
+        </div>
+      </header>
+
+      <!-- The shelves are filled by library.js -->
+      <h2 class="section-title">To Read</h2>
+      <div class="shelf" id="shelf-toread"></div>
+
+      <h2 class="section-title">Currently Reading</h2>
+      <div class="shelf" id="shelf-reading"></div>
+
+      <h2 class="section-title">Read</h2>
+      <div class="shelf" id="shelf-read"></div>
+
+      <h2 class="section-title">Reread</h2>
+      <div class="shelf" id="shelf-reread"></div>
+    </section>
+
+    <!-- Pop-up to add a book -->
+    <dialog class="dialog" id="book-dialog">
+      <form id="book-form">
+        <h2>Add a book</h2>
+
+        <!-- Search real books online (booksearch.js) -->
+        <label for="book-search-input">Search online (Open Library)</label>
+        <div class="search-row">
+          <input type="search" id="book-search-input" placeholder="Title or author">
+          <button class="button button--small" type="button" id="book-search-button">Search</button>
+        </div>
+        <p class="muted" id="book-search-message" role="status"></p>
+        <ul class="search-results" id="book-search-results"></ul>
+
+        <label>Title <input name="title" type="text" required></label>
+        <label>Author <input name="author" type="text"></label>
+        <label>Shelf
+          <select name="status">
+              <option value="toread">To Read</option>
+              <option value="reading">Currently Reading</option>
+              <option value="read">Read</option>
+              <option value="reread">Reread</option>
+          </select>
+        </label>
+        <label>PDF or text file <input name="file" type="file" accept=".pdf,.txt"></label>
+        <label>…or paste the text <textarea name="text" rows="4"></textarea></label>
+        <p class="form-message" id="book-message" role="status"></p>
+        <div class="actions">
+          <button class="button" type="submit">Save book</button>
+          <button class="button button--ghost" type="button" id="cancel-book">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="home.html"><span class="brand__leaf" aria-hidden="true"></span><span class="brand__name">Between the Pages</span></a>
+        <p>Read a little every day. Remember what you read.</p>
+      </div>
+      <nav aria-label="Read">
+        <h3>Read</h3>
+        <ul>
+          <li><a href="library.html">My Library</a></li>
+          <li><a href="reading.html">Reading Space</a></li>
+          <li><a href="journal.html">My Book Journal</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="You">
+        <h3>You</h3>
+        <ul>
+          <li><a href="dictionary.html">My Dictionary</a></li>
+          <li><a href="journey.html">My Reading Journey</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__legal">
+      <span>© <span class="js-year">2026</span> Between the Pages</span>
+      <span>Your books and notes are saved in this browser.</span>
+    </div>
+  </footer>
+
+  <!-- Scripts: shared files first, then the one for this page -->
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/stats.js"></script>
+  <script src="../js/navbar.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/books.js"></script>
+  <script src="../js/importer.js"></script>
+  <script src="../js/booksearch.js"></script>
+  <script src="../js/library.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Between the Pages: a cozy reading-habit web app to read a little every day, collect words and quotes, and follow your reading journey.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 28C4 12 14 4 28 4c0 14-8 24-24 24z' fill='%23B76545'/%3E%3C/svg%3E">
+  <title>Sign up · Between the Pages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body data-access="guest">
+
+  <header class="topbar">
+    <a class="brand" href="../index.html">
+      <span class="brand__leaf" aria-hidden="true"></span>
+      <span class="brand__name">Between the Pages</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../index.html#features">What you get</a>
+      <a href="../index.html#how">How it works</a>
+    </nav>
+    <div class="topbar__actions">
+      <a class="button button--light" href="login.html">Log in</a>
+      <a class="button" href="register.html">Sign up</a>
+    </div>
+  </header>
+
+  <main class="auth">
+    <section class="card auth__card">
+      <h1>Create your account</h1>
+      <p class="lead">Start your reading habit with one small goal.</p>
+      <form id="register-form">
+        <label>Your name <input name="name" type="text" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Password <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Confirm the password <input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label>Daily reading goal
+          <select name="goal">
+            <option value="5">5 minutes</option>
+            <option value="10" selected>10 minutes</option>
+            <option value="15">15 minutes</option>
+            <option value="20">20 minutes</option>
+            <option value="30">30 minutes</option>
+          </select>
+        </label>
+        <p class="form-message form-message--error" id="register-message" role="alert"></p>
+        <button class="button" type="submit">Sign up</button>
+      </form>
+      <p class="auth__switch">Already have an account? <a href="login.html">Log in</a></p>
+      <p class="muted auth__note">In this version, accounts are stored in your own browser only. Nothing is sent to a server.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer__legal" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span class="js-year">2026</span> Between the Pages</span>
+      <a href="../index.html">Back to the home page</a>
+    </div>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/register.js"></script>
+</body>
+</html>

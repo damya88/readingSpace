@@ -1,0 +1,48 @@
+/* =========================================================
+   READING.CSS — styles specific to reading.html
+   ========================================================= */
+
+.reading-layout { display: grid; grid-template-columns: 1fr 280px; gap: 1.6rem; align-items: start; }
+
+/* The "sheet of paper" with the text */
+.paper {
+  background: #fffdf8; border: 1px solid var(--beige); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: clamp(1.5rem, 4vw, 3.5rem);
+  font-family: var(--font-title); font-size: 1.3rem; line-height: 1.8;
+}
+.paper__head { border-bottom: 1px solid var(--beige); margin-bottom: 1.5rem; font-family: var(--font-body); }
+.paper__head h2 { font-family: var(--font-title); }
+.paper__text p:first-of-type::first-letter { float: left; font-size: 3.6rem; line-height: 0.9; padding: 0.2rem 0.5rem 0 0; color: var(--terracotta); }  /* drop cap */
+.paper__placeholder { font-family: var(--font-body); font-size: 0.9rem; color: var(--brown-soft); text-align: center; }
+
+/* Session card: timer and controls */
+.session { position: sticky; top: 1.5rem; }
+.timer { font: 700 3rem var(--font-title); color: var(--burgundy); margin: 0; }
+.session__pages { margin-top: 1rem; }
+
+/* Tablet: the session card goes under the text */
+@media (max-width: 900px) {
+  .reading-layout { grid-template-columns: 1fr; }
+  .session { position: static; }
+}
+
+/* ---------- Page navigation, finish note, attach text ---------- */
+.reader-nav {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--beige);
+  font-family: var(--font-body); font-size: 1rem; line-height: 1.4;
+}
+.reader-nav .muted { margin: 0; text-align: center; }
+.reader-nav .button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.finish-note { margin-top: 1.5rem; font-family: var(--font-body); font-size: 1rem; line-height: 1.5; background: var(--beige); }
+
+.session .select { margin-top: 1.2rem; min-width: 0; }
+.attach { max-width: 640px; }
+.attach label { display: block; margin-bottom: 0.8rem; font-weight: 600; }
+.attach input, .attach textarea { margin-top: 0.25rem; font-weight: 400; }
+
+@media (max-width: 640px) {
+  .reader-nav { flex-wrap: wrap; justify-content: center; }
+  .reader-nav .muted { order: -1; width: 100%; }
+}

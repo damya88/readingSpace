@@ -1,0 +1,37 @@
+/* =========================================================
+   JOURNAL.CSS — styles specific to journal.html
+   A ruled notebook with a margin line and handwriting
+   ========================================================= */
+
+.notebook { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem; }
+
+.note {
+  padding: 1.2rem 1.2rem 1.2rem 3rem; border-radius: 4px var(--radius) var(--radius) 4px;
+  background-color: #fffdf8;
+  background-image: linear-gradient(transparent 31px, #e6dccb 32px);   /* ruled lines */
+  background-size: 100% 32px;
+  border: 1px solid var(--beige); box-shadow: var(--shadow);
+  position: relative;
+}
+.note::before { content: ""; position: absolute; left: 2.2rem; top: 0; bottom: 0; border-left: 2px solid rgba(183, 101, 69, 0.45); }  /* margin line */
+.note--wide { grid-column: 1 / -1; }
+.note h2 { color: var(--burgundy); background: #fffdf8; display: inline-block; padding-right: 0.5rem; }
+.note textarea { font-family: var(--font-hand); font-size: 1.35rem; line-height: 1.4; background: rgba(255, 253, 248, 0.85); }
+.note .button { margin-top: 0.6rem; }
+
+/* New Words */
+.words { list-style: none; padding: 0; margin: 0 0 1rem; }
+.words li { margin-bottom: 0.8rem; background: #fffdf8; }
+.hand { display: block; font-family: var(--font-hand); font-size: 1.25rem; color: var(--terracotta); }
+.word-form { display: grid; gap: 0.5rem; }
+
+/* Favourite Quotes */
+.note blockquote { background: #fffdf8; }   /* base style is in base.css */
+
+@media (max-width: 640px) {
+  .note { padding-left: 2.6rem; }
+}
+
+/* Saved message under the notebook */
+#journal-saved { margin-top: 1rem; text-align: right; color: var(--olive); font-weight: 600; }
+.words li.muted { background: none; }
