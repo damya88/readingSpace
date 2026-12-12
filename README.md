@@ -1,88 +1,79 @@
-<<<<<<< HEAD
-# Between the Pages
+# Between the Pages 
 
-**A cozy reading-habit web app, like Duolingo but for books.** It helps people who love reading but
-struggle to find time: a gentle daily goal, a streak that forgives a missed day, a journal for every
-book, and a dictionary of the words and quotes collected along the way.
+**A little reading space for people who love books but struggle to find time for them**
 
-Built with plain **HTML5, CSS3 and vanilla JavaScript** (no framework, no build step, no backend).
+## Why I started this project
 
-## Two interfaces
+I've always enjoyed reading, but actually finding the time to sit down with a book isn't always easy. I sometimes start a book with a lot of motivation, only to leave it aside for weeks
 
-- **Visitors (not logged in):** a public landing page that presents the service, plus sign up and log in pages.
-- **Members (logged in):** the app, with a dashboard that shows reading time, streaks, pages, books completed,
-  weekly activity, time per book, a daily word quiz and a quote of the day.
+I wanted to create something that could help make reading a small part of everyday life, without turning it into another obligation
 
-Pages marked `data-access="private"` redirect to the login page when nobody is logged in, and pages marked
-`data-access="guest"` redirect members to their dashboard (see `js/auth.js`).
+The idea was to build something a little like Duolingo, but for books. Not about competing with others or rushing through pages, but about building a reading habit at your own pace
 
-## Features
+I also wanted reading to be more than just finishing a book. I wanted a place to keep new words, interesting quotes, summaries and thoughts that might otherwise be forgotten
 
-| Area | What it does |
-|------|--------------|
-| **Accounts** | Sign up, log in, log out, delete account. Each account has its own separate data |
-| **Reading Space** | Page-by-page reading (buttons and arrow keys), progress bar, session timer, finish a book, change shelf |
-| **Library** | Four shelves, clickable books, add a book by searching online, or from a `.txt` file, a PDF or pasted text |
-| **Journal** | One notebook per book, saved as you type; words and quotes go into the dictionary |
-| **My Dictionary** | Add, search and delete words and quotes; look up a definition online |
-| **Daily quiz** | A multiple-choice question on one of your own saved words |
-| **Dashboard and Journey** | Streaks, reading time, pages and books completed, computed from real reading |
-| **Settings** | Name, daily goal, gentle options, sample history for demonstration, reset |
+That's how Between the Pages started
 
-## How reading time is counted
+## What you can do
 
-Time is counted second by second while a book is open in the Reading Space, the page is visible and the
-session is not paused. Days run from midnight to midnight in the visitor's time zone, and any day with
-reading counts toward the streak. One missed day can be forgiven (an option in Settings).
+- **My Library** — organize books into four shelves: To Read, Currently Reading, Read and Reread
+- **Reading Space** — read uploaded books, follow your progress and keep track of reading time
+- **My Book Journal** — write summaries, personal thoughts and interpretations for each book
+- **My Dictionary** — save new words, definitions and favourite quotes
+- **Daily Quiz** — revisit some of the words you've collected
+- **My Reading Journey** — follow your reading time, streaks, pages read and completed books
+- **Dashboard** — get a quick overview of your reading activity and daily goal
 
-## Data, APIs and libraries
+## Built with
 
-- **Open Library Search API**: book search, authors and covers
-- **Free Dictionary API**: definitions, parts of speech and examples
-- **pdf.js** (Apache-2.0, stored in `js/vendor/`): text extraction from PDFs, no CDN needed
-- **`localStorage`**: all accounts and personal data stay in the visitor's browser
+- HTML5
+- CSS3
+- JavaScript (vanilla)
+- Bootstrap 5
+- pdf.js for PDF text extraction
+- Open Library Search API for book information
+- Free Dictionary API for word definitions
 
-## Important note about accounts
+## A few technical details
 
-Accounts are a **front-end demonstration**: they are stored in the browser and there is no server.
-Passwords are not saved as typed: only their SHA-256 hash is kept. This is **not** secure authentication
-for real users (a real site checks passwords on a server, with salting and rate limiting). A production
-version would replace the functions in `js/auth.js` with calls to a backend; the rest of the app would not change.
+- Separate HTML, CSS and JavaScript files
+- Browser storage with `localStorage`
+- Individual reading data for each local account
+- No backend or build tools required
+
+**Note:** Accounts are part of a frontend demonstration. Data is stored locally in the browser, so it is not synchronized between devices and the authentication system is not intended for real-world production use
 
 ## Project structure
 
-```
-between-the-pages/
-├── index.html              public landing page
-├── html/                   login, register + the app pages
-├── css/                    base.css (shared) + one CSS file per page
-└── js/
-    ├── auth.js             accounts and page protection
-    ├── data.js  storage.js  books.js  stats.js     shared data and logic
-    ├── navbar.js  footer.js                        shared interface
-    ├── importer.js  booksearch.js  wordlookup.js   files and online services
-    ├── login.js  register.js                       public pages
-    ├── home.js  quiz.js  library.js  reading.js  journal.js  dictionary.js  journey.js  settings.js
-    └── vendor/             pdf.js
-```
+- `index.html` — landing page
+- `html/` — login, registration and application pages
+- `css/` — shared styles and page-specific stylesheets
+- `js/` — authentication, storage, reading features and page interactions
+- `js/vendor/` — PDF.js library
 
-## Run it
+## How to run it
 
-PDF import needs the site to be served over HTTP (it cannot work when a file is opened by double-click):
+1. Clone the repository
+2. Open the project folder in VS Code
+3. Start a local server using Live Server
+4. Open `index.html` in your browser
 
-- **VS Code:** install the "Live Server" extension, then right-click `index.html` > Open with Live Server
-- **GitHub Pages:** Settings > Pages > branch `main`, folder `/ (root)`
+PDF importing requires the project to run through a local server rather than opening the HTML file directly
 
-## Limitations
+## What I learned
 
-- Data is saved per browser and device (no server, no sync).
-- The sample books contain short public-domain excerpts; a full book needs a text or PDF upload.
-- Scanned PDFs without selectable text cannot be read.
+- Organizing a multi-page website
+- Connecting HTML, CSS and JavaScript
+- Working with browser storage
+- Handling user interactions and forms
+- Using external APIs
+- Working with PDF files in the browser
+- Building a project around an idea and gradually turning it into a functional application
 
-## Possible next steps
+## What's next
 
-- A real backend for accounts and sync (for example Supabase or Firebase)
-- Charts over several months, automated tests
-=======
-# readingSpace
->>>>>>> 2e5c1d284dfb57a4a4045a872996457f0e564572
+- Exploring a real backend for accounts and data synchronization
+- Adding more reading statistics
+- Improving the overall reading experience
+
+*Between the Pages is a personal project and a work in progress, built around a simple idea: making a little more room for reading, one page at a time*
