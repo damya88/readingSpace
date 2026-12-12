@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Between the Pages
 
 **A cozy reading-habit web app, like Duolingo but for books.** It helps people who love reading but
@@ -82,3 +83,6 @@ PDF import needs the site to be served over HTTP (it cannot work when a file is 
 
 - A real backend for accounts and sync (for example Supabase or Firebase)
 - Charts over several months, automated tests
+=======
+# readingSpace
+>>>>>>> 2e5c1d284dfb57a4a4045a872996457f0e564572
