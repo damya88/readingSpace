@@ -1,7 +1,7 @@
-/* =========================================================
+/*
    SETTINGS.JS — name, daily goal, gentle options, reset
    Used by: settings.html
-   ========================================================= */
+*/
 
 function initSettings() {
   const form = document.querySelector("#settings-form");

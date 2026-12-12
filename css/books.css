@@ -1,7 +1,7 @@
-/* =========================================================
-   BOOKS.CSS — book shelf, clickable cards, CSS-made covers, status tags
+/*
+   BOOKS.CSS  book shelf, clickable cards, CSS-made covers, status tags
    Used by: index.html (Home) and library.html
-   ========================================================= */
+*/
 
 .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.6rem; }
 .shelf--small { grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); }

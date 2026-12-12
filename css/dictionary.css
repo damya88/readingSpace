@@ -1,7 +1,7 @@
-/* =========================================================
+/*
    DICTIONARY.CSS — styles specific to dictionary.html
    Words and quotes are built by script.js
-   ========================================================= */
+*/
 
 /* Form on the left, saved entries on the right */
 .dictionary { display: grid; grid-template-columns: 320px 1fr; gap: 1.4rem; align-items: start; }

@@ -1,7 +1,7 @@
-/* =========================================================
+/*
    LIBRARY.JS — shelves, add a book, upload a PDF or text file
    Needs: books.js, importer.js. Used by: library.html
-   ========================================================= */
+*/
 
 function renderLibrary() {
   const books = getBooks();

@@ -1,7 +1,7 @@
-/* =========================================================
+/*
    HOME.JS — the dashboard: goal, reading time, statistics, quote
    Needs: books.js, stats.js. Used by: home.html
-   ========================================================= */
+*/
 
 function initHome() {
   const settings = getSettings();

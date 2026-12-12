@@ -1,6 +1,6 @@
-/* =========================================================
+/*
    REGISTER.JS — the sign up form. Used by: register.html
-   ========================================================= */
+*/
 
 const registerForm = document.querySelector("#register-form");
 const registerMessage = document.querySelector("#register-message");

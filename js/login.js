@@ -1,6 +1,6 @@
-/* =========================================================
+/*
    LOGIN.JS — the log in form. Used by: login.html
-   ========================================================= */
+*/
 
 const loginForm = document.querySelector("#login-form");
 const loginMessage = document.querySelector("#login-message");

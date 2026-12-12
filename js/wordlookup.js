@@ -1,8 +1,8 @@
-/* =========================================================
+/*
    WORDLOOKUP.JS — finds a definition online (Free Dictionary API)
    Fills the "Add a word" form; the user can edit before saving.
    Used by: dictionary.html
-   ========================================================= */
+*/
 
 const partsOfSpeech = { noun: "(n.)", verb: "(v.)", adjective: "(adj.)", adverb: "(adv.)" };
 

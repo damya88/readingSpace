@@ -1,8 +1,8 @@
-/* =========================================================
+/*
    READING.JS — the Reading Space
    Next / previous page, progress, session timer, shelf, finish.
    Needs: books.js, stats.js, importer.js. Used by: reading.html
-   ========================================================= */
+*/
 
 function initReading() {
   const id = new URLSearchParams(window.location.search).get("book");

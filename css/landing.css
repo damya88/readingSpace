@@ -1,7 +1,7 @@
-/* =========================================================
+/*
    LANDING.CSS — the public page for visitors who are not logged in
    (also uses base.css and the ring / leaves / quiz styles from home.css)
-   ========================================================= */
+*/
 
 .button--light { color: var(--ivory); background: transparent; border-color: var(--ivory); }
 .button--light:hover { color: var(--brown); background: var(--ivory); border-color: var(--ivory); }

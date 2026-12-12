@@ -1,8 +1,8 @@
-/* =========================================================
+/*
    BOOKSEARCH.JS — search real books online (Open Library API)
-   Fills the "Add a book" form with title, author and cover.
+   Fills the "Add a book" form with title, author and cover
    Load it BEFORE library.js. Used by: library.html
-   ========================================================= */
+*/
 
 let selectedOnlineBook = null;   // the result the user picked (read by library.js)
 let onlineResults = [];

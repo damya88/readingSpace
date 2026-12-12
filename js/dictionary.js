@@ -1,7 +1,7 @@
-/* =========================================================
+/*
    DICTIONARY.JS — your words and quotes: search, add, delete
    Used by: dictionary.html
-   ========================================================= */
+*/
 
 function initDictionary() {
   const wordList = document.querySelector("#word-list");

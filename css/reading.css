@@ -1,6 +1,6 @@
-/* =========================================================
+/*
    READING.CSS — styles specific to reading.html
-   ========================================================= */
+*/
 
 .reading-layout { display: grid; grid-template-columns: 1fr 280px; gap: 1.6rem; align-items: start; }
 

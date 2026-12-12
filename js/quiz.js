@@ -1,7 +1,7 @@
-/* =========================================================
+/*
    QUIZ.JS — word-of-the-day quiz (multiple choice)
    The words come from "My Dictionary". Used by: index.html
-   ========================================================= */
+*/
 
 function initQuiz() {
   const box = document.querySelector("#quiz");

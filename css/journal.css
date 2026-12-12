@@ -1,7 +1,7 @@
-/* =========================================================
+/*
    JOURNAL.CSS — styles specific to journal.html
    A ruled notebook with a margin line and handwriting
-   ========================================================= */
+*/
 
 .notebook { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem; }
 

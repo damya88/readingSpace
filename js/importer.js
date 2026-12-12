@@ -1,8 +1,8 @@
-/* =========================================================
+/*
    IMPORTER.JS — turns a .txt file, a PDF or pasted text into pages
    Used by: Library (add a book) and Reading Space (add the text)
    The PDF reader (pdf.js) is stored in js/vendor/, so it works without a CDN.
-   ========================================================= */
+*/
 
 const importerBase = document.currentScript.src;   // where this file lives, to find js/vendor/
 

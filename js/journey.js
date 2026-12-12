@@ -1,7 +1,7 @@
-/* =========================================================
+/*
    JOURNEY.JS — your reading statistics
    Needs: books.js, stats.js. Used by: journey.html
-   ========================================================= */
+*/
 
 function initJourney() {
   const settings = getSettings();

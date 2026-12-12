@@ -1,6 +1,6 @@
-/* =========================================================
+/*
    HOME.CSS — styles specific to index.html
-   ========================================================= */
+*/
 
 /* Today's goal card */
 .hero { display: flex; align-items: center; gap: 2rem; background: var(--beige); }
@@ -27,7 +27,7 @@
   .hero { flex-direction: column; text-align: center; }
 }
 
-/* ---------- Daily word quiz + quote of the day ---------- */
+/*Daily word quiz + quote of the day*/
 .daily { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.2rem; margin-top: 1.5rem; }
 
 .quiz__label { margin-bottom: 0.2rem; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--terracotta); }
@@ -59,7 +59,7 @@
 .welcome label { font-weight: 600; }
 .welcome input, .welcome select { margin-top: 0.25rem; font-weight: 400; }
 
-/* ---------- Dashboard: time cards, help, two columns ---------- */
+/*Dashboard: time cards, help, two columns*/
 .help { margin-top: 1rem; padding: 0.9rem 1.2rem; }
 .help summary { cursor: pointer; font-weight: 600; }
 .help p { margin: 0.7rem 0 0; color: var(--brown-soft); }

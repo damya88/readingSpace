@@ -1,10 +1,10 @@
-/* =========================================================
-   BASE.CSS — shared by ALL pages
+/*
+   BASE.CSS  shared by ALL pages
    1. Variables  2. Base  3. Layout  4. Top navbar
    5. Shared components  6. Responsive
-   ========================================================= */
+*/
 
-/* ---------- 1. VARIABLES: change a colour here, it changes everywhere ---------- */
+/*  1. VARIABLES: change a colour here, it changes everywhere */
 :root {
   --ivory: #F7F3EA;
   --brown: #3D3028;
@@ -20,7 +20,7 @@
   --font-hand: "Caveat", cursive;
 }
 
-/* ---------- 2. BASE ---------- */
+/* 2. BASE */
 * { box-sizing: border-box; }
 
 html { scroll-padding-top: 90px; }   /* so links like #quotes are not hidden by the navbar */
@@ -50,14 +50,14 @@ p  { margin: 0 0 0.8rem; }
 
 :focus-visible { outline: 3px solid var(--terracotta); outline-offset: 2px; }
 
-/* ---------- 3. LAYOUT ---------- */
+/* 3. LAYOUT */
 .content { flex: 1; width: 100%; padding: 2.5rem clamp(1.2rem, 4vw, 3.5rem) 4rem; max-width: 1150px; margin: 0 auto; }
 
 .page__header { margin-bottom: 2rem; }
 .page__header--row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
 .section-title { margin: 2.2rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--beige); }
 
-/* ---------- 4. TOP NAVBAR ---------- */
+/*  4. TOP NAVBAR  */
 .topbar {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: 1.2rem;
@@ -113,7 +113,7 @@ p  { margin: 0 0 0.8rem; }
 .menu__list a:hover { color: var(--terracotta); }
 .menu__list .muted { display: block; }
 
-/* ---------- 5. SHARED COMPONENTS ---------- */
+/* 5. SHARED COMPONENTS */
 .card {
   background: #fffdf8; border: 1px solid var(--beige);
   border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.4rem;
@@ -162,7 +162,7 @@ blockquote cite { display: block; margin-top: 0.3rem; font: 0.85rem var(--font-b
 .bar { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.3rem; font-size: 0.8rem; color: var(--brown-soft); }
 .bar span { width: 100%; height: var(--h); min-height: 6px; background: var(--olive); border-radius: 6px 6px 2px 2px; }
 
-/* ---------- 6. RESPONSIVE ---------- */
+/* 6. RESPONSIVE  */
 
 /* Tablet and mobile: the links move to a second row that scrolls sideways */
 @media (max-width: 1000px) {
@@ -179,7 +179,7 @@ blockquote cite { display: block; margin-top: 0.3rem; font: 0.85rem var(--font-b
 /* Respect people who prefer no animation */
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-/* ---------- Small shared pieces added for the interactive version ---------- */
+/*  Small shared pieces added for the interactive version  */
 .link-button { margin-top: 0.8rem; padding: 0; font: inherit; font-size: 0.9rem; color: var(--burgundy); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .link-button:hover { color: var(--terracotta); }
 .form-message { color: var(--olive); font-weight: 600; min-height: 1.5rem; }
@@ -190,7 +190,7 @@ body[data-access]:not(.is-ready) { visibility: hidden; }
 .form-message--error { color: var(--burgundy); }
 .menu__list .link-button { display: block; margin: 0; padding: 0.6rem 0; }
 
-/* ---------- Footer (all pages) ---------- */
+/* Footer (all pages) */
 .site-footer { padding: 2.5rem clamp(1rem, 4vw, 3rem) 1.5rem; color: var(--beige); background: var(--brown); }
 .footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2rem; max-width: 1150px; margin: 0 auto; }
 .site-footer p { max-width: 32ch; margin-top: 0.8rem; }

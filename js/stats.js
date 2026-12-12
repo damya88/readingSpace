@@ -1,7 +1,7 @@
-/* =========================================================
+/*
    STATS.JS — streaks, totals and weekly activity
    All numbers come from the reading log (see storage.js)
-   ========================================================= */
+*/
 
 function secondsOn(date) {
   const day = getLog()[dateKey(date)];

@@ -1,8 +1,8 @@
-/* =========================================================
+/*
    STORAGE.JS — helpers used by every app page
    Load order: data.js, auth.js, storage.js
    Everything is saved in the browser, SEPARATELY for each account.
-   ========================================================= */
+*/
 
 // Every saved item starts with the user's id, so two accounts never mix
 function userPrefix() {

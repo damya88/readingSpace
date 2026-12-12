@@ -1,9 +1,9 @@
-/* =========================================================
+/*
    NAVBAR.JS — profile name, notifications, dropdown behaviour
    Used on every page
-   ========================================================= */
+*/
 
-// Notifications, built from what is really happening today
+// Notifications built from what is really happening today
 function renderNotifications() {
   const settings = getSettings();
   const list = document.querySelector("#notification-list");

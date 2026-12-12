@@ -1,8 +1,8 @@
-/* =========================================================
+/*
    DATA.JS — sample content (books with text, words, quotes)
    Edit this file to change the demo library.
    All texts are public domain.
-   ========================================================= */
+*/
 
 // "pages" = what the Reading Space shows, one entry per page
 const sampleBooks = [

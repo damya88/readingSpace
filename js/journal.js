@@ -1,8 +1,8 @@
-/* =========================================================
+/*
    JOURNAL.JS — one notebook per book (saved as you type)
    Words and quotes saved here also go into My Dictionary.
    Needs: books.js. Used by: journal.html
-   ========================================================= */
+*/
 
 function initJournal() {
   const select = document.querySelector("#journal-book");

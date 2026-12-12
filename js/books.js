@@ -1,7 +1,7 @@
-/* =========================================================
+/*
    BOOKS.JS — the library: read, update and display books
    Used by: Home, Library, Reading Space, Journal, Journey
-   ========================================================= */
+*/
 
 const STATUSES = { toread: "To Read", reading: "Currently Reading", read: "Read", reread: "Reread" };
 
@@ -33,7 +33,7 @@ function bookProgress(book) {
 function bookCard(book) {
   const inProgress = book.status === "reading" || book.status === "reread";
   const percent = bookProgress(book);
-  // If the book has a real cover (from the online search) it covers the CSS one; if it fails to load, the CSS cover stays
+  // If the book has a real cover (from the online search) it covers the CSS one if it fails to load the CSS cover stays
   const image = book.coverUrl
     ? `<img class="cover__image" src="${esc(book.coverUrl)}" alt="Cover of ${esc(book.title)}" loading="lazy" onerror="this.remove()">`
     : "";

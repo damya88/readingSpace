@@ -1,6 +1,6 @@
-/* =========================================================
-   AUTH.CSS — log in and sign up pages
-   ========================================================= */
+/*
+   AUTH.CSS  log in and sign up pages
+ */
 
 .auth { flex: 1; display: grid; place-items: center; padding: 3rem 1rem; }
 .auth__card { width: min(440px, 100%); padding: 2rem; }
